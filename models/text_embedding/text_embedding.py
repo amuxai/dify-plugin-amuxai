@@ -35,6 +35,14 @@ DEFAULT_CUSTOM_EMBEDDING_CONTEXT = 8192
 DEFAULT_MAX_CHUNKS = 32
 
 
+def _embedding_sort_key(item: object) -> int:
+    if isinstance(item, dict):
+        idx = item.get("index")
+        if isinstance(idx, int) and not isinstance(idx, bool):
+            return idx
+    return 0
+
+
 def _parse_embedding_batch(
     data: object,
     expected_count: int,
@@ -44,10 +52,7 @@ def _parse_embedding_batch(
         raise InvokeServerUnavailableError(
             "Amux AI embeddings response returned an unexpected item count."
         )
-    ordered = sorted(
-        data,
-        key=lambda item: item.get("index", 0) if isinstance(item, dict) else 0,
-    )
+    ordered = sorted(data, key=_embedding_sort_key)
     vectors: list[list[float]] = []
     dim = expected_dim
     for item in ordered:
@@ -128,8 +133,9 @@ class AmuxTextEmbeddingModel(OAICompatEmbeddingModel):
         except CredentialsValidateFailedError as exc:
             raise InvokeAuthorizationError(str(exc)) from exc
 
-        context_size = self._get_context_size(model, credentials)
-        max_chunks = max(1, self._get_max_chunks(model, credentials))
+        model_id = model.strip()
+        context_size = self._get_context_size(model_id, credentials)
+        max_chunks = max(1, self._get_max_chunks(model_id, credentials))
         inputs = [self._truncate_text(text, context_size) for text in texts]
 
         headers = {
@@ -144,7 +150,7 @@ class AmuxTextEmbeddingModel(OAICompatEmbeddingModel):
         for start in range(0, len(inputs), max_chunks):
             batch = inputs[start : start + max_chunks]
             payload = {
-                "model": model,
+                "model": model_id,
                 "input": batch,
             }
             try:

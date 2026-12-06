@@ -1,6 +1,6 @@
-model: alibaba/qwen3.7-flash
+model: qwen/qwen3.7-max
 label:
-  en_US: 'Qwen: Qwen3.7-Flash'
+  en_US: 'Qwen: Qwen3.7-Max'
 model_type: llm
 features:
 - agent-thought
@@ -8,7 +8,6 @@ features:
 - multi-tool-call
 - stream-tool-call
 - structured-output
-- vision
 model_properties:
   mode: chat
   context_size: 1000000
@@ -38,7 +37,7 @@ parameter_rules:
 - name: json_schema
   use_template: json_schema
 pricing:
-  input: '0.0195'
-  output: '0.0845'
+  input: '1.625'
+  output: '4.875'
   unit: '0.000001'
   currency: USD

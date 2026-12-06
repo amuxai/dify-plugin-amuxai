@@ -16,9 +16,6 @@
 - minimax/minimax-m4
 - x-ai/grok-4.7
 - bytedance/seed-2.1-pro
-- alibaba/qwen3.7-flash
-- alibaba/qwen3.7-max
-- alibaba/qwen3.7-plus
 - anthropic/claude-fable-5
 - anthropic/claude-fable-5-1
 - anthropic/claude-fable-5-2
@@ -53,6 +50,9 @@
 - openai/gpt-6-sol
 - openai/gpt-6.1-sol
 - openai/gpt-6.1-terra
+- qwen/qwen3.7-flash
+- qwen/qwen3.7-max
+- qwen/qwen3.7-plus
 - qwen/qwen3.8-max
 - qwen/qwen3.8-max-0902
 - tencent/hy3

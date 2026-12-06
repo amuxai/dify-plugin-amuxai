@@ -1,4 +1,4 @@
-model: alibaba/qwen3.7-plus
+model: qwen/qwen3.7-plus
 label:
   en_US: 'Qwen: Qwen3.7-Plus'
 model_type: llm

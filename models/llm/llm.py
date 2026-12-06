@@ -28,7 +28,8 @@ class AmuxLargeLanguageModel(OAICompatLargeLanguageModel):
                 or ModelFeature.MULTI_TOOL_CALL in features
             ):
                 extra["function_calling_type"] = "tool_call"
-        return build_openai_compat_config(credentials, **extra)
+        config = build_openai_compat_config(credentials, **extra)
+        return config
 
     def _invoke(
         self,
@@ -41,14 +42,15 @@ class AmuxLargeLanguageModel(OAICompatLargeLanguageModel):
         stream: bool = True,
         user: str | None = None,
     ) -> LLMResult | Generator:
-        config = self._chat_config(model, credentials)
+        model_id = model.strip()
+        config = self._chat_config(model_id, credentials)
         params = dict(model_parameters)
         if stream:
             params["stream_options"] = {"include_usage": True}
         else:
             params.pop("stream_options", None)
         return super()._invoke(
-            model,
+            model_id,
             config,
             prompt_messages,
             params,

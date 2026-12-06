@@ -42,8 +42,9 @@ class AmuxRerankModel(RerankModel):
         except CredentialsValidateFailedError as exc:
             raise InvokeAuthorizationError(str(exc)) from exc
 
+        model_id = model.strip()
         payload: dict[str, object] = {
-            "model": model,
+            "model": model_id,
             "query": query,
             "documents": docs,
             "return_documents": True,
