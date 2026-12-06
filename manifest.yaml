@@ -4,8 +4,10 @@ author: amuxai
 name: amuxai
 label:
   en_US: Amux AI
+  zh_Hans: Amux AI
 description:
-  en_US: Unified AI model gateway serving frontier LLMs, text embeddings, and rerankers through Amux AI.
+  en_US: One API for every major model — frontier LLMs, text embeddings, and rerankers on Amux AI, up to 95% off with smart routing and automatic failover.
+  zh_Hans: 一个 API 接入所有主流模型 —— Amux AI 提供前沿大模型、文本嵌入与重排服务，低至官方价 0.5 折，支持智能路由与自动容灾。
 icon: icon.svg
 tags:
   - agent

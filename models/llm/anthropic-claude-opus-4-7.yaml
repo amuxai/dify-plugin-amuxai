@@ -25,10 +25,12 @@ parameter_rules:
 - name: response_format
   label:
     en_US: Response format
+    zh_Hans: 响应格式
   type: string
   help:
     en_US: The format the model must output. json_schema uses the schema in the JSON
       schema parameter.
+    zh_Hans: 指定模型输出格式。选择 json_schema 时将按 JSON Schema 参数约束输出。
   required: false
   options:
   - json_object

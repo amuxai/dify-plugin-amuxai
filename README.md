@@ -1,42 +1,54 @@
 # Amux AI Model Provider for Dify
 
-Official Dify model provider plugin for [Amux AI](https://amux.ai) — a unified AI model gateway serving frontier chat models, text embeddings, and document rerankers through one API key.
+**One API for every major model — up to 95% off official pricing, with smart routing and automatic failover.**
 
-- **Source repository**: https://github.com/amuxai/dify-plugin-amuxai
+Official Dify model provider plugin for [Amux AI](https://amux.ai). Connect a single Amux AI API key to access **75 predefined models** (66 frontier LLMs, 6 text embedding models, and 3 document rerankers) plus any additional model in the live Amux AI catalog.
+
+- **Website & Pricing**: https://amux.ai
+- **Model Catalog**: https://amux.ai/models (API: https://gateway.amux.ai/v1/models)
+- **API Keys Console**: https://amux.ai/keys
 - **Documentation**: https://amux.ai/docs
-- **Live model catalog**: https://gateway.amux.ai/v1/models
-- **Support**: support@amux.ai
+- **Source Repository**: https://github.com/amuxai/dify-plugin-amuxai
+- **Support**: https://amux.ai/support · support@amux.ai · [@amuxai on X](https://x.com/amuxai)
+
+## Why Amux AI in Dify
+
+- **Full Agent & RAG Stack Under One Key**: Use Anthropic Claude, OpenAI GPT, Google Gemini, DeepSeek, Kimi, GLM, Qwen, MiniMax, Grok, and Seed for Agents/Workflows alongside Jina Embeddings and Jina Rerankers for Knowledge Bases — without juggling separate provider accounts.
+- **Up to 95% Off Official List Prices**: Amux AI compares quotes across multiple upstream providers per model and passes volume discounts directly into per-token rates, with transparent pay-as-you-go usage and no platform surcharge.
+- **Quality Tier vs. Value Tier per Key**: Quality and value supply live in separate candidate pools and are never mixed. Choose **Value tier** for lowest cost or **Quality tier** for maximum stability directly on each API key in the Amux AI console.
+- **Smart Routing & Automatic Failover**: Route requests by price, latency, throughput, or reliability with millisecond routing overhead. If an upstream provider errors or times out, Amux AI automatically fails over to the next healthy provider — no custom retry logic required in Dify.
+- **Zero-Cost Key Check & Enterprise Cost Controls**: Saving credentials checks `GET /v1/me` without consuming tokens. Configure per-key spend limits, model allowlists, and routing preferences in the Amux AI console.
 
 ## Setup and Installation
 
-1. Install the **Amux AI** plugin from the Dify Marketplace (or upload the `.difypkg` package in your Dify workspace).
-2. Create an Amux AI API key (starts with `amux-`) in the Amux AI console at https://amux.ai/keys.
-3. In Dify, open **Settings > Model Providers > Amux AI**, paste your API key, and click **Save**.
+1. Install **Amux AI** from the Dify Marketplace (or upload the `.difypkg` file in your Dify workspace).
+2. Sign in to Amux AI and create an API key (starts with `amux-`) at https://amux.ai/keys.
+3. In Dify, navigate to **Settings > Model Providers > Amux AI**, paste your API key, and click **Save**.
 
-Saving credentials sends a single unbilled authentication check to `GET https://gateway.amux.ai/v1/me` (no tokens are consumed).
+Saving your key sends one unbilled check to `GET https://gateway.amux.ai/v1/me` (works even on a brand-new account; invalid keys are rejected immediately).
+
+## Usage
+
+Once configured, all **75 predefined models** are ready to use across Dify:
+
+- **Chatflows, Workflows & Agents**: Pick any of the 66 predefined LLMs with pre-filled context windows, output limits, tool calling, vision, structured output, streamed reasoning (`<think>`), and USD pricing.
+- **Knowledge Bases (RAG)**: Pick any of the 6 Jina text embedding models for indexing and any of the 3 Jina rerank models for retrieval reranking (calibrated relevance scores are preserved directly).
+- **Customizable Models & Per-Request Routing Suffixes**: Click **Add Model** under Amux AI to add any newly released model from https://amux.ai/models (canonical ID or bare ID). If per-request routing overrides are enabled on your Amux AI API key, you can also append routing suffixes such as `anthropic/claude-sonnet-5-5:@price` or `openai/gpt-6.2-sol:@latency` as a custom model ID.
+
+> Note: If your API key is restricted to a model allowlist in the Amux AI console, requests to models outside that allowlist return a clear authorization error from `gateway.amux.ai`.
 
 ## Connection and Endpoint Requirements
 
-This plugin communicates exclusively over HTTPS with the fixed Amux AI API host `gateway.amux.ai`:
+This plugin communicates exclusively over HTTPS (port 443) with the fixed Amux AI host `gateway.amux.ai`:
 
-- `GET https://gateway.amux.ai/v1/me` — credential validation (unbilled)
+- `GET https://gateway.amux.ai/v1/me` — unbilled API key validation
 - `POST https://gateway.amux.ai/v1/chat/completions` — LLM chat, streaming, tool calling, vision, structured output, and streamed reasoning
 - `POST https://gateway.amux.ai/v1/embeddings` — text embeddings for Dify Knowledge Bases
 - `POST https://gateway.amux.ai/v1/rerank` — document reranking for Dify RAG pipelines
 
-Your Dify deployment only needs outbound HTTPS (port 443) access to `gateway.amux.ai`.
-
-## Usage
-
-After saving your API key, all **75 predefined Amux AI models** (66 LLMs, 6 text embedding models, and 3 rerank models) are immediately available across Dify Chatflows, Workflows, Agents, and Knowledge Bases:
-
-- **Agents & Workflows**: Select any predefined LLM with pre-configured context windows, max output caps, tool calling, vision, structured output, and pricing.
-- **Knowledge Bases (RAG)**: Select an Amux AI text embedding model for indexing and an Amux AI rerank model for retrieval reranking.
-- **Customizable Models**: If Amux AI adds new models after this plugin release, click **Add Model** under Amux AI and enter any model ID from https://gateway.amux.ai/v1/models (canonical ID or bare ID).
-
-> Note: If your Amux AI API key is restricted to a model allowlist in the Amux AI console, calls to models outside that allowlist are rejected by `gateway.amux.ai` with a clear authorization error.
-
 ## Predefined Models
+
+Prices below reflect starting USD rates per 1M tokens from https://gateway.amux.ai/v1/models (exact per-provider quotes are always available at https://amux.ai/models).
 
 ### Large Language Models (66 LLMs)
 
@@ -130,7 +142,7 @@ After saving your API key, all **75 predefined Amux AI models** (66 LLMs, 6 text
 
 ## Privacy and Security
 
-Prompts, documents, and parameters are sent directly over HTTPS to `https://gateway.amux.ai/v1`. This plugin stores no user data, logs no request or response payloads, and collects no telemetry. See [PRIVACY.md](PRIVACY.md) and https://amux.ai/docs/legal/privacy for details.
+Prompts, images, documents, and model parameters are sent directly over HTTPS to `https://gateway.amux.ai/v1`. This plugin stores no user data, logs no request or response payloads, and collects no telemetry. See [PRIVACY.md](PRIVACY.md) and https://amux.ai/docs/legal/privacy for full details.
 
 ## License
 

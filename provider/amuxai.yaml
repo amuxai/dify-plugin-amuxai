@@ -1,17 +1,23 @@
 provider: amuxai
 label:
   en_US: Amux AI
+  zh_Hans: Amux AI
 description:
-  en_US: Unified AI model gateway serving frontier LLMs, text embeddings, and rerankers through a single API key.
+  en_US: One API for every major model — frontier LLMs, text embeddings, and rerankers on Amux AI, with smart routing and automatic failover.
+  zh_Hans: 一个 API 接入所有主流模型 —— 通过 Amux AI 一键调用前沿大模型、文本嵌入与重排模型，支持智能路由与自动容灾。
 icon_small:
   en_US: icon.svg
+  zh_Hans: icon.svg
 icon_large:
   en_US: icon.svg
+  zh_Hans: icon.svg
 help:
   title:
     en_US: Get your API key from Amux AI
+    zh_Hans: 前往 Amux AI 获取 API Key
   url:
     en_US: https://amux.ai/keys
+    zh_Hans: https://amux.ai/keys
 supported_model_types:
   - llm
   - text-embedding
@@ -24,32 +30,40 @@ provider_credential_schema:
     - variable: api_key
       label:
         en_US: API Key
+        zh_Hans: API 密钥
       type: secret-input
       required: true
       placeholder:
         en_US: Enter your Amux AI API key (starts with amux-)
+        zh_Hans: 输入你的 Amux AI API 密钥（以 amux- 开头）
 model_credential_schema:
   model:
     label:
       en_US: Model ID
+      zh_Hans: 模型 ID
     placeholder:
       en_US: Any model ID from https://gateway.amux.ai/v1/models (e.g. anthropic/claude-sonnet-5-5)
+      zh_Hans: 任意 Amux AI 模型 ID（如 anthropic/claude-sonnet-5-5，支持 :@price 等路由后缀）
   credential_form_schemas:
     - variable: api_key
       label:
         en_US: API Key
+        zh_Hans: API 密钥
       type: secret-input
       required: true
       placeholder:
         en_US: Enter your Amux AI API key (starts with amux-)
+        zh_Hans: 输入你的 Amux AI API 密钥（以 amux- 开头）
     - variable: context_size
       label:
         en_US: Context size
+        zh_Hans: 上下文长度
       type: text-input
       required: true
       default: "128000"
       placeholder:
         en_US: Model context window from https://gateway.amux.ai/v1/models
+        zh_Hans: 模型上下文长度（可在 Amux AI 模型目录查看）
       show_on:
         - variable: __model_type
           value: llm
@@ -58,6 +72,7 @@ model_credential_schema:
     - variable: max_tokens_to_sample
       label:
         en_US: Upper bound for max tokens
+        zh_Hans: 最大输出 Token 上限
       type: text-input
       default: "16384"
       show_on:
@@ -66,6 +81,7 @@ model_credential_schema:
     - variable: function_calling_type
       label:
         en_US: Tool calling
+        zh_Hans: 工具调用
       type: select
       required: false
       default: tool_call
@@ -73,15 +89,18 @@ model_credential_schema:
         - value: tool_call
           label:
             en_US: Supported
+            zh_Hans: 支持
         - value: no_call
           label:
             en_US: Not supported
+            zh_Hans: 不支持
       show_on:
         - variable: __model_type
           value: llm
     - variable: vision_support
       label:
         en_US: Vision (image input)
+        zh_Hans: 视觉理解（图片输入）
       type: select
       required: false
       default: support
@@ -89,9 +108,11 @@ model_credential_schema:
         - value: support
           label:
             en_US: Supported
+            zh_Hans: 支持
         - value: not_support
           label:
             en_US: Not supported
+            zh_Hans: 不支持
       show_on:
         - variable: __model_type
           value: llm
