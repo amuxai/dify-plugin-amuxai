@@ -388,6 +388,13 @@ def test_embedding_customizable_schema_and_public_invoke_error_mapping(provider)
     ):
         emb.invoke("jina/jina-embeddings-v4", dict(CREDS), texts=["x"])
 
+    # Fast path skips tokenizer for short chunks; air-gapped fallback truncates cleanly.
+    with patch.object(
+        emb, "_get_num_tokens_by_gpt2", side_effect=RuntimeError("offline")
+    ):
+        assert emb._truncate_text("short chunk", 100) == "short chunk"
+        assert emb._truncate_text("a" * 50, 10) == "a" * 10
+
 
 def test_rerank_invoke_omits_null_top_n_deduplicates_and_preserves_scores(provider):
     rerank = provider.get_model_instance(ModelType.RERANK)

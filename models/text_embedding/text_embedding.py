@@ -76,8 +76,18 @@ def _parse_embedding_batch(
 
 
 class AmuxTextEmbeddingModel(OAICompatEmbeddingModel):
+    def _count_tokens_safe(self, text: str) -> int:
+        try:
+            return self._get_num_tokens_by_gpt2(text)
+        except (OSError, RuntimeError, ValueError, KeyError, requests.RequestException):
+            # Conservative fallback when the tokenizer cannot run (e.g. air-gapped container).
+            return len(text.encode("utf-8"))
+
     def _truncate_text(self, text: str, context_size: int) -> str:
-        num_tokens = self._get_num_tokens_by_gpt2(text)
+        # Every BPE token encodes at least 1 UTF-8 byte, so short chunks never exceed context_size.
+        if len(text.encode("utf-8")) <= context_size:
+            return text
+        num_tokens = self._count_tokens_safe(text)
         if num_tokens <= context_size:
             return text
         lower, upper = 0, len(text)
@@ -87,12 +97,12 @@ class AmuxTextEmbeddingModel(OAICompatEmbeddingModel):
         ):
             if (
                 lower < estimate < upper
-                and self._get_num_tokens_by_gpt2(text[:estimate]) <= context_size
+                and self._count_tokens_safe(text[:estimate]) <= context_size
             ):
                 lower = estimate
         while lower + 1 < upper:
             middle = (lower + upper) // 2
-            if self._get_num_tokens_by_gpt2(text[:middle]) <= context_size:
+            if self._count_tokens_safe(text[:middle]) <= context_size:
                 lower = middle
             else:
                 upper = middle
