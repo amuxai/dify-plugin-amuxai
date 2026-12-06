@@ -1,0 +1,10 @@
+model: jina/jina-reranker-v3.5
+label:
+  en_US: 'Jina AI: Jina Reranker v3.5'
+model_type: rerank
+model_properties:
+  context_size: 131072
+pricing:
+  input: '0.05'
+  unit: '0.000001'
+  currency: USD

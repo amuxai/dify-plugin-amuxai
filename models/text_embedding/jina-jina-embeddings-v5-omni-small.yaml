@@ -1,0 +1,11 @@
+model: jina/jina-embeddings-v5-omni-small
+label:
+  en_US: 'Jina AI: Jina Embeddings v5 Omni Small'
+model_type: text-embedding
+model_properties:
+  context_size: 32768
+  max_chunks: 32
+pricing:
+  input: '0.05'
+  unit: '0.000001'
+  currency: USD
